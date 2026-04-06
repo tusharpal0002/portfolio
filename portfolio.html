@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="DevOps Engineer Portfolio - Cloud, Automation, CI/CD, Infrastructure as Code" />
+  <title>Tushar Pal — DevOps Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0f1a;
+      --card: #121829;
+      --text: #e6eef8;
+      --muted: #a7b3c6;
+      --primary: #4f8cff;
+      --accent: #00d0a3;
+      --border: #1f2a44;
+      --shadow: 0 6px 24px rgba(0,0,0,0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: linear-gradient(180deg, #0b0f1a 0%, #0e1422 100%);
+      color: var(--text);
+    }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(8px);
+      background: rgba(11,15,26,0.7);
+      border-bottom: 1px solid var(--border);
+    }
+    nav {
+      max-width: 1100px; margin: 0 auto; padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    nav .brand { font-weight: 700; letter-spacing: 0.3px; }
+    nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 18px; }
+    nav li a { color: var(--muted); font-weight: 600; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 24px 20px; }
+    .hero {
+      display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 24px; align-items: center;
+      padding: 40px 0;
+    }
+    .hero-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 28px; box-shadow: var(--shadow);
+    }
+    .title { font-size: 38px; margin: 0 0 12px; }
+    .subtitle { color: var(--muted); margin: 0 0 18px; font-size: 16px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+    .chip {
+      background: #0d1630; border: 1px solid #233057; color: #cfe0ff;
+      padding: 8px 12px; border-radius: 999px; font-size: 13px; font-weight: 600;
+    }
+    .cta { display: flex; gap: 12px; margin-top: 20px; }
+    .btn {
+      display: inline-block; padding: 10px 16px; border-radius: 10px; font-weight: 700;
+      border: 1px solid var(--border); background: #162140; color: var(--text);
+    }
+    .btn.primary { background: var(--primary); border-color: #2f6fe6; color: #0b0f1a; }
+    .btn:hover { filter: brightness(1.08); transform: translateY(-1px); transition: 0.15s ease; }
+    .avatar-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 24px; text-align: center; box-shadow: var(--shadow);
+    }
+    .avatar {
+      width: 120px; height: 120px; border-radius: 50%; background: #0e1733; border: 2px solid #223058;
+      margin: 0 auto 12px; display: grid; place-items: center; color: #7aa8ff; font-weight: 700;
+    }
+    section { margin: 28px 0; }
+    .section-title {
+      font-size: 22px; margin: 0 0 12px; font-weight: 700; letter-spacing: 0.2px;
+    }
+    .grid { display: grid; gap: 16px; }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px; box-shadow: var(--shadow);
+    }
+    .card h4 { margin: 0 0 8px; font-size: 18px; }
+    .card p { margin: 0 0 10px; color: var(--muted); font-size: 14px; }
+    .badge { display: inline-block; padding: 6px 9px; border: 1px solid #273559; border-radius: 999px; font-size: 12px; color: #bcd0ff; margin: 4px 6px 0 0; }
+    .list { margin: 6px 0 0; padding-left: 18px; color: var(--muted); }
+    .timeline { border-left: 2px solid #243455; padding-left: 16px; }
+    .timeline-item { margin: 0 0 14px; }
+    .timeline-item h5 { margin: 0; font-size: 16px; }
+    .meta { color: var(--muted); font-size: 13px; margin: 4px 0 8px; }
+    .project-footer { display: flex; gap: 10px; margin-top: 10px; }
+    .project-footer a { font-weight: 700; }
+    footer {
+      margin-top: 28px; border-top: 1px solid var(--border);
+      padding: 20px; color: var(--muted); text-align: center;
+    }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .grid-3 { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="brand">Tushar Pal</div>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-card">
+        <h1 class="title">DevOps Engineer — Cloud • Automation • Reliability</h1>
+        <p class="subtitle">I design secure AWS architectures, automate infrastructure with Terraform and Ansible, and build CI/CD pipelines that ship reliably.</p>
+        <div class="chips">
+          <span class="chip">AWS (IAM, EC2, VPC, S3, Route 53)</span>
+          <span class="chip">Docker & Kubernetes</span>
+          <span class="chip">Jenkins CI/CD</span>
+          <span class="chip">Terraform & IaC modules</span>
+          <span class="chip">Linux & Shell</span>
+          <span class="chip">Python & Flask</span>
+        </div>
+        <div class="cta">
+          <a class="btn primary" href="#projects">View projects</a>
+          <a class="btn" href="C:\Users\Tushar Pal\Desktop\TUSHAR  PAL.pdf" target="_blank">Download resume</a>
+          <a class="btn" href="https://github.com/tusharpal0002" target="_blank">GitHub</a>
+        </div>
+      </div>
+      <aside class="avatar-card">
+        <div class="avatar">TUSHAR </div>
+        <p class="subtitle"> Saharanpur, India</p>
+        <p class="subtitle">DevOps roles</p>
+      </aside>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <h3 class="section-title">About</h3>
+      <div class="card">
+        <p>I’m a cloud and DevOps engineer focused on scalable, secure infrastructure and smooth delivery. I build custom VPCs, automated pipelines, and production-ready observability that reduce toil and risk.</p>
+        <ul class="list">
+          <li><strong>Focus:</strong> AWS architecture, Terraform modules, CI/CD pipelines, container orchestration</li>
+          <li><strong>Strengths:</strong> Clear documentation, repeatable automation, pragmatic problem-solving</li>
+          <li><strong>Currently:</strong> Modular multi-environment Terraform + Ansible dynamic inventory</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+  <h3 class="section-title">Skills</h3>
+  <div class="grid grid-3">
+  <div class="card">
+   <h4>AWS (Cloud & Networking)</h4>
+    <ul>
+     <li>IAM, EC2, VPC, S3, Route 53</li>
+     <li>Security groups, NAT, ALB/ELB, DNS management</li>
+    </ul>
+   <span class="badge">AWS</span><span class="badge">EC2</span><span class="badge">VPC</span><span class="badge">Route 53</span>
+ </div>
+
+ <div class="card">
+   <h4>Docker & Kubernetes</h4>
+    <ul>
+     <li>Docker image optimization</li>
+     <li>K8s manifests & Helm charts, cluster scaling</li>
+     <li>Blue/Green, Rolling updates</li>
+    </ul>
+   <span class="badge">Docker</span><span class="badge">Kubernetes</span><span class="badge">Helm</span>
+ </div>
+
+ <div class="card">
+   <h4>Jenkins CI/CD</h4>
+    <ul>
+     <li>Pipeline creation & automation</li>
+     <li>Integration with GitHub/GitLab</li>
+     <li>Continuous delivery & monitoring</li>
+    </ul>
+   <span class="badge">Jenkins</span><span class="badge">CI/CD</span><span class="badge">GitHub</span>
+  </div>
+
+ <div class="card">
+   <h4>Terraform & IaC Modules</h4>
+    <ul>
+     <li>Terraform & workspaces</li>
+     <li>GitOps provisioning</li>
+     <li>Ansible configuration</li>
+    </ul>
+   <span class="badge">Terraform</span><span class="badge">IaC</span><span class="badge">Ansible</span>
+ </div>
+
+ <div class="card">
+   <h4>Linux & Shell</h4>
+    <ul>
+     <li>Linux administration & security</li>
+     <li>Bash automation</li>
+     <li>Bash automation</li>
+    </ul>
+   <span class="badge">Linux</span><span class="badge">Bash</span><span class="badge">Shell</span>
+ </div>
+
+ <div class="card">
+    <h4>Python & Flask</h4>
+    <ul>
+     <li>Python scripting & automation</li>
+     <li>Flask web applications & APIs</li>
+     <li>SQL integration & backend development</li>
+    </ul>
+  <span class="badge">Python</span><span class="badge">Flask</span><span class="badge">SQL</span>
+</div>
+</div>
+</section>
+
+
+
+    <!-- Projects -->
+    <section id="projects">
+      <h3 class="section-title">Projects</h3>
+      <div class="grid grid-2">
+        <div class="card">
+          <h4>Containerization of a Two-Tier Application</h4>
+          <p>Deployed a containerized app on AWS using modular Terraform with scalable and secure infrastructure.</p>
+          <ul class="list">
+            <li><strong>Highlights:</strong>Modules, ALB & ASG, multi-AZ, remote state, IAM least privilege</li>
+            <li><strong>Impact:</strong>Fast and reusable production-like deployments</li>
+          </ul>
+          <div class="project-footer">
+            <a href="https://github.com/tusharpal0002/terraform-for-devops" target="_blank">Code</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h4>CI/CD Pipeline for Java Maven Application</h4>
+          <p>Configured a CI/CD pipeline for a Java Maven application deployed on AWS EC2, ensuring automated testing and deployment.</p>
+          <ul class="list">
+            <li><strong>Highlights:</strong> GitLab CI/CD, automated testing, deployment automation</li>
+            <li><strong>Impact:</strong> Shorter release cycles with safer deployments</li>
+          </ul>
+          <div class="project-footer">
+            <a href="https://github.com/tusharpal0002/jenkins-node-todo-cicd" target="_blank">Code</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience">
+      <h3 class="section-title">Experience & education</h3>
+      <div class="card timeline">
+        <div class="timeline-item">
+          <h5>MIET College, Meerut — MCA</h5>
+          <div class="meta">2023–2025</div>
+          <p>Advanced topics in cloud computing, software engineering, and systems design.</p>
+        </div>
+        <div class="timeline-item">
+          <h5>S.D College of Management Studies — BCA</h5>
+          <div class="meta">2020–2023</div>
+          <p>Strong foundation in programming, databases, and computer networks.</p>
+        </div>
+        <div class="timeline-item">
+          <h5>DevOps projects & internships</h5>
+          <div class="meta">2025–Present</div>
+          <p>Hands-on work across AWS, Terraform, Ansible, CI/CD, Docker, Kubernetes, and monitoring.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certifications -->
+    <section id="certs">
+      <h3 class="section-title">Certifications</h3>
+      <div class="grid grid-3">
+        <div class="card">
+          <h4>AWS</h4>
+          <p>Solution Architect (in progress) • AWS Cloud Practitioner</p>
+        </div>
+        <div class="card">
+          <h4>Networking</h4>
+          <p>CCNA-level knowledge • Hands-on labs</p>
+        </div>
+        <div class="card">
+          <h4>DevOps tools</h4>
+          <p>Jenkins, Docker, Kubernetes fundamentals</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <h3 class="section-title">Contact</h3>
+      <div class="card">
+        <p>Let’s build reliable systems together. Reach out for roles, collaborations, or open-source work.</p>
+        <ul class="list">
+          <li><strong>Email:</strong> tusharpal0002@gmail.com</li>
+          <li><strong>LinkedIn:</strong> www.linkedin.com/in/tusharpal0002 </li>
+          <li><strong>GitHub:</strong> https://github.com/tusharpal0002</li>
+          <li><strong>Location:</strong> Saharanpur, India</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2025 Tushar Pal • Built with HTML/CSS • Deployed on GitHub Pages/Netlify
+  </footer>
+</body>
+</html>
